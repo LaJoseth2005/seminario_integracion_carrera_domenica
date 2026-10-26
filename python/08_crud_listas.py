@@ -1,5 +1,5 @@
 print("CRUD DE LISTAS EN PYTHON")
-advengers = [
+avengers= [
     {"id": 1, "nombre": "Tony Stark", "heroe": "Iron Man", "estado": "Activo"},
     {"id": 2, "nombre": "Steve Rogers", "heroe": "Capitan Amércia", "estado": "Activo"},
     {"id": 3, "nombre": "Thor Odinson", "heroe": "Thor", "estado": "Activo"}
@@ -18,18 +18,18 @@ def create():
         "heroe": heroe,
         "estado": estado
     }
-    advengers.append(nuevo_advenger)
+    avengers.append(nuevo_advenger)
     id_publico += 1
 
 def read():
     print("Lista de avengers")
-    for avenger in advengers:
+    for avenger in avengers:
         print(f"{avenger["id"]} - nombre : {avenger["nombre"]}")
 
 def update():
     print("Actualizar de avengers")
     id_update = int(input("Id a modificar: "))
-    for avenger in advengers:
+    for avenger in avengers:
         if (avenger["id"] == id_update):
             avenger["nombre"] = input("Nuevo nombre: ")
             avenger["heroe"] = input("Nuevo heroe: ")
@@ -39,9 +39,9 @@ def update():
 def delete():
     print("Borrar de avengers")
     id_update = int(input("Id a borrar: "))
-    for avenger in advengers:
+    for avenger in avengers:
         if (avenger["id"] == id_update):
-            advengers.remove(avenger)
+            avengers.remove(avenger)
             print("avenger elminado")
 
 def menu():
