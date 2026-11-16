@@ -1,9 +1,9 @@
 # app/main.py
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
 from pydantic import BaseModel
 
 
-router = FastAPI()
+router = APIRouter()
 
 class Mensaje(BaseModel):
     texto: str
