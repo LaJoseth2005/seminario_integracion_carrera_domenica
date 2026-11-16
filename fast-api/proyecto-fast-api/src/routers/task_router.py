@@ -84,12 +84,10 @@ def update_task(task_id: int, update: TaskUpdate) -> dict:
 
 @tasks_router.post("/tasks/from-model")
 def create_from_model(task: TaskCreate) -> dict:
-    # model_dump(): instancia de Pydantic -> dict plano de Python
     data = task.model_dump()
     new_task = {"id": len(TASKS) + 1, "is_completed": False, **data}
     TASKS.append(new_task)
 
-    # model_validate(): dict de Python -> instancia validada de Pydantic
     validated = TaskRead.model_validate(new_task)
     return validated.model_dump()
 
@@ -100,7 +98,6 @@ def compare_raw_validated(task_id: int) -> dict:
     if raw is None:
         return {"error": "no encontrada"}
 
-    # model_validate lanza una excepción si el dict no cumple el schema de TaskRead
     validated = TaskRead.model_validate(raw)
 
     return {
