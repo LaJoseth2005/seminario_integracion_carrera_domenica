@@ -1,0 +1,86 @@
+/* Tienda */
+
+ Productos
+ Fabricantes
+
+ DROP DATABASE IF EXISTS db_tienda;
+ CREATE DATABASE db_tienda CHARACTER SET utfamb4;
+
+ /* Fabricante */
+
+CREATE TABLE fabricantes (
+    id_fabricante INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre_fabricante VARCHAR(100) NOT NULL
+);
+
+
+CREATE TABLE productos (
+    id_producto INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre_prod VARCHAR(100) NOT NULL,
+    precio_prod DOUBLE PRECISION NOT NULL,
+    id_fabricante INTEGER NOT NULL,
+
+    CONSTRAINT fk_productos_fabricantes
+    FOREIGN KEY (id_fabricante)
+    REFERENCES fabricantes(id_fabricante)
+);
+
+/*SELECT TABLAS*/
+SELECT * FROM fabricantes LIMIT 100;
+SELECT * FROM productos LIMIT 100;
+
+INSERT * FROM fabricantes LIMIT 100;
+INSERT * FROM productos LIMIT 100;
+
+INSERT INTO fabricantes (nombre_fabricante)
+VALUES
+	('Asus'),
+	('Lenovo'),
+	('Hewlett-Packard'),
+	('Samsung'),
+	('Seagate');     
+
+INSERT INTO fabricantes (nombre_fabricante)
+VALUES
+	('Crucial'),
+	('Gigabyte'),
+	('Huawei'),
+	('Xiaomi'),
+	('Legion'); 
+
+INSERT INTO productos (nombre_prod, precio_prod, id_fabricante)
+VALUES 
+    ('Monitor 24 pulgadas', 180.50, 1), 
+    ('Portátil ThinkPad', 1000.00, 2), 
+    ('Impresora LaserJet', 150.00, 3),
+    ('Monitor Curvo 27', 250.99, 4),
+    ('Disco Duro SSD 1TB', 85.00, 5);
+
+INSERT INTO productos (nombre_prod, precio_prod, id_fabricante)
+VALUES 
+    ('Laptop Hp', 800.50, 3), 
+    ('Laptop Lenovo', 911.00, 2), 
+    ('Laptop Asus', 1000.00, 1);
+
+INSERT INTO productos (nombre_prod, precio_prod, id_fabricante) VALUES
+('Portátil ASUS VivoBook 15', 550.00, 1),
+('Portátil ASUS ROG Strix G15', 1299.99, 1),
+('Portátil Lenovo IdeaPad 3', 480.50, 2),
+('Portátil Lenovo ThinkPad X1 Carbon', 1450.00, 2),
+('Portátil HP Pavilion 15', 620.00, 3),
+('Portátil HP Envy x360', 899.99, 3),
+('Portátil Samsung Galaxy Book3', 799.00, 4),
+('Portátil Gigabyte AORUS 15', 1350.00, 7),
+('Portátil Huawei MateBook D15', 650.00, 8),
+('Portátil Xiaomi RedmiBook Pro 15', 720.00, 9),
+('Portátil Lenovo Legion 5 Pro', 1399.99, 10);
+
+ALTER TABLE fabricantes
+ADD COLUMN telefono VARCHAR(20),
+ADD COLUMN direccion VARCHAR(200),
+ADD COLUMN contacto VARCHAR(100),
+ADD COLUMN pagina_web VARCHAR(200),
+ADD COLUMN pagina_web_2 VARCHAR(200);   
+
+ALTER TABLE fabricantes DROP COLUMN pagina_web_2;
+
