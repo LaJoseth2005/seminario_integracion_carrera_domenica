@@ -50,3 +50,30 @@ def db_session() -> Session:
         yield db
     finally:
         db.close()
+
+
+@pytest.fixture()
+def staff_client(client: TestClient, db_session: Session) -> TestClient:
+    """Registra un usuario, lo promueve a staff directamente en la base de datos y
+    devuelve el TestClient con el header Authorization ya configurado."""
+    from app.infrastructure.db.models import UserModel
+
+    register = client.post(
+        "/api/auth/register/",
+        json={
+            "username": "admin",
+            "email": "admin@test.com",
+            "password": "clave12345",
+            "password2": "clave12345",
+        },
+    )
+    user_id = register.json()["user_id"]
+
+    model = db_session.get(UserModel, user_id)
+    model.is_staff = True
+    db_session.commit()
+
+    login = client.post("/api/auth/login/", json={"username": "admin", "password": "clave12345"})
+    access = login.json()["access"]
+    client.headers.update({"Authorization": f"Bearer {access}"})
+    return client
